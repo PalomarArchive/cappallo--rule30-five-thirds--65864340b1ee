@@ -1,0 +1,27 @@
+name: Verify Rule 30 Corollary 11.3
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: 'false'
+          build: 'true'
+          build-args: FiveThirds
+          use-mathlib-cache: 'true'
+      - name: Verify the short statement and its axiom dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Audit.lean | tee "$RUNNER_TEMP/audit.txt"
+          grep -F "'Rule30Audit.corollary_11_3' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/audit.txt"
