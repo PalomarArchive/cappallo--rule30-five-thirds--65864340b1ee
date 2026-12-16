@@ -1,0 +1,115 @@
+version: "v0.4"
+project:
+  name: "A 5/3 lower bound for the factor complexity of Rule 30 observations"
+  description: >-
+    Start Rule 30 on the integer line with a leftmost black cell. Read two
+    fixed adjacent sites at each time, either retaining both bits or replacing
+    the second by the OR of the two. For each resulting word, the number p(n)
+    of distinct contiguous length-n blocks satisfies limsup p(n)/n ≥ 5/3 as
+    n tends to infinity. This also holds for any finite-alphabet word whose
+    successive fixed-width windows emit strings concatenating to a tail of the
+    three-valued observation, even if some strings are empty. The proof
+    establishes the lower bound for diverging additive delay of first
+    repetitions. The periodicity of the center column alone remains open.
+  authors: ["Trevor Cappallo"]
+  responsible_maintainers: ["Trevor Cappallo"]
+  license: "CC-BY-4.0"
+sources:
+  - title: "First repetitions and two sharp thresholds for factor complexity"
+    type: paper
+    authors: ["Trevor Cappallo"]
+    id: "https://hexagonmath.org/2612.01802v1"
+    license: "CC-BY-4.0"
+    location: "Corollary 11.3, including the finite-window decoder clause"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Cappallo posed the original question and directed the investigation.
+      The preprint credits OpenAI Codex for developing the construction, proofs
+      and finite calculations and drafting the paper. Its Section 11 connects
+      Rule 30 dynamics with the word-complexity bound.
+related_formalizations:
+  - id: "https://github.com/WolframInstitute/Rule30PrizeKit/pull/583"
+    relationship: adapts
+    note: >-
+      The moving-edge marker and the 8, 14, 20 bit calculation are due to
+      bair82 with ChatGPT and Gemini. Observation.lean implements the
+      mathematical argument of Lemma 11.1 afresh with an unbounded integer orbit.
+  - id: "https://github.com/WolframInstitute/Rule30PrizeKit/pull/379"
+    relationship: builds-on
+    note: >-
+      T. Lowry and OpenAI Codex developed the masked reconstruction for the
+      singleton. This development proves the reconstruction internally.
+      Neither Rule30PrizeKit project is a software dependency.
+  - id: "https://github.com/cappallo/rule30-five-thirds/releases/tag/v1.0.0"
+    relationship: builds-on
+    note: >-
+      The same project's public release contains the entire proof and audit
+      theorem, incorporating parts of the author's earlier local Lean supplement.
+      This submission separates the statement for Comparator without changing
+      the proof. No independent priority or novelty claim is made.
+classification:
+  arxiv: ["math.CO", "math.DS"]
+  msc2020: ["68R15", "37B10"]
+status:
+  scope: >-
+    Complete proof of Corollary 11.3 on the infinite integer line with
+    one-sided time. The seed is unrestricted to the right of the leftmost
+    black cell. Windows advance by one. Their concatenated output is infinite.
+    A zero-width window is allowed by the formulation. Its repeated constant
+    output cannot decode this observation. The value of the ratio at n = 0
+    does not affect the upper limit. Infinite upper limits are allowed.
+  sorry_count: 1
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Rule30Audit.corollary_11_3"
+      file: "Audit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Lean 4.35.0, Lake and pinned Mathlib. Codex developed the Lean proof
+        and the standalone statement under Cappallo's direction. Python and
+        Z3 helped select and generate finite arithmetic cases. Lean checks
+        the resulting proofs without calling the solver.
+  notes: >-
+    The human author directed the research, requested the formalization and
+    authorized submission. Codex wrote the Lean source and the submission
+    materials. Claude's review concerned an earlier manuscript argument,
+    not the Lean code. The README records the mathematical credits.
+fidelity:
+  divergences: >-
+    No known mismatch in the corollary. The proof derives the diverging-delay
+    lower bound and the particular decoder transfer directly. It bypasses
+    the full classification. The one deliberate placeholder in Challenge.lean
+    supplies the statement to Comparator. Audit.lean proves it without
+    importing Challenge. There are no gaps in the proof modules.
+  limitations: >-
+    No assertion of equality, a pointwise eventual bound, a bound for the
+    isolated center column, or a proof of the paper's classification,
+    sharpness constructions or number-theoretic results.
+review:
+  status: unchecked
+  reviewers: []
+  notes: >-
+    No human check of the complete formalization or independent mathematical
+    peer review is claimed. Lean checked the release locally and in GitHub
+    Actions. The axiom report appears in VERIFICATION.md.
+alignment:
+  namespace: Rule30Audit
+  statements:
+    - source: "Corollary 11.3"
+      lean: "Rule30Audit.corollary_11_3"
+      module: "Audit"
+      status: proved
+      note: >-
+        readPair records the adjacent pair. readMask is the three-valued
+        observation. produces requires the decoder output to equal an entire
+        suffix beginning at cut. The decoder bound is on the input word z.

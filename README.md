@@ -36,6 +36,14 @@ lake env lean Audit.lean
 
 The first command obtains compiled Mathlib dependencies. No Rule30PrizeKit checkout, external solver, Python script, or manuscript file is needed. The arithmetic case proofs are included in the source. The build of the root module prints the axiom dependencies of all three exported results. See [VERIFICATION.md](VERIFICATION.md) for the local build record.
 
+## Palomar statement and proof
+
+[Challenge.lean](Challenge.lean) states Corollary 11.3 using Mathlib alone. Its single deliberate `sorry` marks the blank proof slot for Comparator. [Audit.lean](Audit.lean) is the separate solution module. It imports the full proof and supplies the same definitions and theorem with no gaps. The proof never imports the challenge. [comparator.json](comparator.json) asks Comparator to match the complete theorem, including the decoder clause.
+
+Run `lake build Challenge Audit` to build both modules. The warning in Challenge is expected. Building both files alone does not perform the comparison. The Palomar preflight workflow runs the comparison separately.
+
+This submission retains the proof from [v1.0.0](https://github.com/cappallo/rule30-five-thirds/releases/tag/v1.0.0). [formalization.yaml](formalization.yaml) records its scope, sources, automation and review status. The repository is licensed under [CC BY 4.0](LICENSE). Cited works and external dependencies retain their own licenses.
+
 ## Reading the proof
 
 | File | Role |
